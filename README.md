@@ -20,7 +20,7 @@ Do not copy a project's files into this repository. Add a card and a link instea
 
 | File | What it is |
 |---|---|
-| `index.html` | JRII Designs home page: about, the three project cards, the model list, contact |
+| `index.html` | JRII Designs home page: about, the four project cards, the model list, contact |
 | `printbinder/index.html` | The PrintBinder page |
 | `404.html` | Shown for a missing address |
 | `assets/site.css` | The one shared stylesheet (light and dark) |
