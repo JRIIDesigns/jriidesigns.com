@@ -14,6 +14,9 @@
   .gifts { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
   .gift { margin: 0; display: flex; flex-direction: column; gap: 10px; }
   .gift.taken { border-left: 5px solid var(--green-deep); background: var(--note-bg); }
+  .gift-pic { display: block; margin: -22px -22px 4px; aspect-ratio: 4 / 3; background: #ffffff; border-bottom: 1px solid var(--border); border-radius: 12px 12px 0 0; overflow: hidden; }
+  .gift-pic img { width: 100%; height: 100%; object-fit: contain; padding: 12px; }
+  .gift-pic img[src$=".svg"] { object-fit: cover; padding: 0; }
   .gift-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
   .gift h3 { margin: 0; }
   .gift .price { font-weight: 800; white-space: nowrap; }
@@ -68,7 +71,7 @@
 
 <footer>
   <div class="wrap">
-    <p>Ben adds gifts as he finds them, so check back. Each link opens the store's page for that item.</p>
+    <p>Ben adds gifts as he finds them, so check back. Each link opens the store's page for that item. Prices are Amazon's on December 10 and can change. Pictures are from each product's listing or maker.</p>
     <p>&copy; 2026 JRII Designs.</p>
   </div>
 </footer>
@@ -104,12 +107,17 @@
       var m = isBen ? null : marks[it.id];
       if (m) taken++;
       var li = el('li', 'card gift' + (m ? ' taken' : ''));
+      var u = safe(it.url);
+      if (typeof it.img === 'string' && /^\.\.\/assets\/wishlist\/[a-z0-9-]+\.(jpg|png|svg)$/.test(it.img)) {
+        var pic = el(u ? 'a' : 'div', 'gift-pic'); if (u) { pic.href = u; pic.rel = 'noopener'; pic.target = '_blank'; pic.tabIndex = -1; }
+        var img = el('img'); img.src = it.img; img.alt = it.name || 'Gift'; img.loading = 'lazy'; img.width = 400; img.height = 300;
+        pic.appendChild(img); li.appendChild(pic);
+      }
       var top = el('div', 'gift-top'); top.appendChild(el('h3', '', it.name || 'Gift'));
       if (it.price) top.appendChild(el('span', 'price', it.price));
       li.appendChild(top);
       if (it.note) li.appendChild(el('p', 'note-line', it.note));
       var acts = el('div', 'gift-actions');
-      var u = safe(it.url);
       if (u) { var a = el('a', 'btn btn-outline', 'View on ' + (it.store || 'Amazon') + ' ↗'); a.href = u; a.rel = 'noopener'; a.target = '_blank'; acts.appendChild(a); }
       if (!isBen && m) {
         var mine = m.mine;

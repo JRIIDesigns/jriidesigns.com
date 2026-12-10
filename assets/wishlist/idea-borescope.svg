@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="A borescope inspection camera: a handheld screen on a long bendable cable with a lit camera tip">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17405c"/><stop offset="1" stop-color="#0b1a26"/></linearGradient></defs>
+<rect width="400" height="300" fill="url(#g)"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect x="70" y="70" width="110" height="160" rx="16" stroke="#9ddc2f" stroke-width="8"/>
+<rect x="88" y="90" width="74" height="70" rx="6" stroke="#5ab0d4" stroke-width="6"/>
+<circle cx="125" cy="195" r="12" stroke="#9ddc2f" stroke-width="6"/>
+<path d="M180 150c60 0 40 90 100 80s40-90 60-110" stroke="#9ddc2f" stroke-width="8"/>
+<rect x="326" y="96" width="26" height="30" rx="6" transform="rotate(35 339 111)" stroke="#9ddc2f" stroke-width="7"/>
+<path d="M352 92l22-18M356 104l28-4M346 82l8-24" stroke="#5ab0d4" stroke-width="5"/>
+</g></svg>
