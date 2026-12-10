@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ben's Christmas Wish List 2026 | JRII Designs</title>
+<meta name="description" content="Ben's Christmas wish list. Pick a gift and mark it so nobody doubles up.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  /* Wish list only: the gift cards, their marks and buttons. Everything else comes from site.css. */
+  .gifts { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+  .gift { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  .gift.taken { border-left: 5px solid var(--green-deep); background: var(--note-bg); }
+  .gift-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .gift h3 { margin: 0; }
+  .gift .price { font-weight: 800; white-space: nowrap; }
+  .gift p { margin: 0; }
+  .gift .note-line { color: var(--muted); font-size: 0.95rem; }
+  .gift-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: auto; padding-top: 4px; }
+  .gift-actions .btn { padding: 0.55em 1em; font-size: 0.95rem; cursor: pointer; font-family: inherit; }
+  .gift-actions button.btn { border-width: 2px; }
+  .btn-undo { background: none; border-color: var(--border); color: var(--muted); }
+  .mark { display: inline-block; border-radius: 999px; padding: 0.2em 0.8em; font-size: 0.9rem; font-weight: 700; }
+  .mark-plan { background: #fff1c7; color: #6b4d00; }
+  .mark-got { background: var(--green); color: var(--navy); }
+  .mark-mine { outline: 2px solid currentColor; outline-offset: -2px; }
+  .empty { border: 2px dashed var(--slot-line); background: var(--slot-bg); border-radius: 12px; padding: 24px; color: var(--muted); text-align: center; }
+  @media (prefers-color-scheme: dark) { .mark-plan { background: #3a2f08; color: #f2d36b; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="band band-glow">
+  <div class="wrap topbar">
+    <a class="name" href="../index.html">JRII Designs</a>
+    <nav aria-label="Site">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#models">Models</a></li>
+        <li><a href="../printbinder/index.html">PrintBinder</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap hero">
+    <h1>Ben's Christmas Wish List 2026</h1>
+    <p class="lead">Pick a gift, then mark it so nobody doubles up.</p>
+  </div>
+</header>
+
+<main id="main">
+  <section aria-labelledby="list">
+    <div class="wrap">
+      <div class="note" id="howto">
+        <p>Tap <strong>I plan to get this</strong> or <strong>I bought it</strong>. Everyone else will see the gift is taken. <strong>Ben can't see any of this until after Christmas.</strong></p>
+      </div>
+      <h2 id="list">The list</h2>
+      <p class="muted" id="status">Loading the list…</p>
+      <ul class="gifts" id="gifts"></ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Ben adds gifts as he finds them, so check back. Each link opens the store's page for that item.</p>
+    <p>&copy; 2026 JRII Designs.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // The small service that keeps the marks. Empty until it is live; the list still shows without it.
+  var API = '';
+  var REVEAL = new Date(2026, 11, 26);
+  var KEY_ME = 'wishlist-me', KEY_BEN = 'wishlist-ben';
+  var $ = function (id) { return document.getElementById(id); };
+  var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+                set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+
+  // Ben opens the page once with #ben on each of his devices; that device then never shows the marks before Dec 26.
+  if (location.hash === '#ben') store.set(KEY_BEN, '1');
+  var isBen = store.get(KEY_BEN) === '1' && new Date() < REVEAL;
+
+  var me = store.get(KEY_ME);
+  if (!me) { me = Array.from(crypto.getRandomValues(new Uint8Array(16)), function (b) { return b.toString(16).padStart(2, '0'); }).join(''); store.set(KEY_ME, me); }
+
+  var items = [], marks = {}, busy = false, online = false;
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function safe(u) { return typeof u === 'string' && /^https:\/\//i.test(u) ? u : null; }
+
+  function render() {
+    var ul = $('gifts'); ul.textContent = '';
+    if (isBen) { $('howto').innerHTML = '<p><strong>This is your view, Ben.</strong> What people have marked stays hidden on this device until December 26.</p>'; }
+    if (!items.length) { var e = el('li', 'empty', 'Ben is still picking out gifts. Check back soon.'); ul.appendChild(e); $('status').textContent = ''; return; }
+    var taken = 0;
+    items.forEach(function (it) {
+      var m = isBen ? null : marks[it.id];
+      if (m) taken++;
+      var li = el('li', 'card gift' + (m ? ' taken' : ''));
+      var top = el('div', 'gift-top'); top.appendChild(el('h3', '', it.name || 'Gift'));
+      if (it.price) top.appendChild(el('span', 'price', it.price));
+      li.appendChild(top);
+      if (it.note) li.appendChild(el('p', 'note-line', it.note));
+      var acts = el('div', 'gift-actions');
+      var u = safe(it.url);
+      if (u) { var a = el('a', 'btn btn-outline', 'View on ' + (it.store || 'Amazon') + ' ↗'); a.href = u; a.rel = 'noopener'; a.target = '_blank'; acts.appendChild(a); }
+      if (!isBen && m) {
+        var mine = m.mine;
+        var tag = el('span', 'mark ' + (m.status === 'got' ? 'mark-got' : 'mark-plan') + (mine ? ' mark-mine' : ''),
+          mine ? (m.status === 'got' ? 'You bought this' : 'You plan to get this') : (m.status === 'got' ? 'Already bought' : 'Someone plans to get this'));
+        acts.appendChild(tag);
+      }
+      if (!isBen && online) {
+        var btn = function (label, cls, status) { var b = el('button', 'btn ' + cls, label); b.type = 'button'; b.disabled = busy; b.addEventListener('click', function () { send(it.id, status); }); acts.appendChild(b); };
+        if (!m) { btn('I plan to get this', 'btn-outline', 'plan'); btn('I bought it', 'btn-primary', 'got'); }
+        else if (m.mine && m.status === 'plan') { btn('I bought it', 'btn-primary', 'got'); btn('Undo', 'btn-undo', null); }
+        else if (m.mine) { btn('Undo', 'btn-undo', null); }
+      }
+      li.appendChild(acts);
+      ul.appendChild(li);
+    });
+    $('status').textContent = isBen ? items.length + ' gifts on the list.'
+      : items.length + ' gifts on the list' + (online ? ', ' + taken + ' already spoken for.' : '. Marking gifts opens soon.');
+  }
+
+  function loadMarks() {
+    if (!API || isBen) return Promise.resolve();
+    return fetch(API + '/marks?me=' + encodeURIComponent(me)).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (d) { marks = d.marks || {}; online = true; })
+      .catch(function () { online = false; });
+  }
+
+  function send(id, status) {
+    if (busy) return; busy = true; render();
+    fetch(API + '/mark', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ item: id, status: status, me: me }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw d; }); })
+      .catch(function (d) { $('status').textContent = (d && d.error) || 'That didn’t save. Try again.'; })
+      .then(loadMarks).then(function () { busy = false; render(); });
+  }
+
+  fetch('items.json', { cache: 'no-cache' }).then(function (r) { return r.json(); })
+    .then(function (d) { items = Array.isArray(d) ? d : []; })
+    .catch(function () { items = []; })
+    .then(loadMarks).then(render);
+})();
+</script>
+</body>
+</html>
