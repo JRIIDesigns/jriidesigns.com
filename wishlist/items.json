@@ -1,1 +1,11 @@
-[]
+[
+  {"id": "jaco-flowpro", "name": "JACO FlowPro digital tire inflator, 200 PSI", "price": "about $40", "note": "Hooks to an air compressor; fills and lets air out from one handle.", "url": "https://www.amazon.com/JACO-FlowPro-Digital-Inflator-Gauge/dp/B01ETWXEWA", "store": "Amazon"},
+  {"id": "thread-51in1", "name": "51-in-1 metal thread checker", "price": "", "note": "CNC-machined aluminum, not plastic. SAE, metric and drill-bit sizes.", "url": "https://www.amazon.com/Checker-CNC-Machined-Aluminum-Standard-Non-Slip/dp/B0F5GXN9L7", "store": "Amazon"},
+  {"id": "titan-tray", "name": "Titan 21265 rectangular magnetic tray", "price": "", "note": "5-3/8 × 9-3/8 inches, bigger than the round ones.", "url": "https://www.amazon.com/dp/B008OAE82E", "store": "Amazon"},
+  {"id": "milwaukee-underbody", "name": "Milwaukee M12 Underbody Light 2126-20", "price": "", "note": "1,200 lumens with a magnetic mount. Battery sold separately.", "url": "https://www.amazon.com/s?k=milwaukee+m12+underbody+light+2126-20", "store": "Amazon"},
+  {"id": "launch-crp919ebt", "name": "LAUNCH X431 CRP919EBT OBD2 scan tool", "price": "$350–$500", "note": "Wireless bidirectional scanner with ECU coding and 35+ service resets.", "url": "https://www.amazon.com/LAUNCH-CRP919EBT-Wireless-Bluetooth-Bidirectional/dp/B0DR4NCDB7", "store": "Amazon"},
+  {"id": "traxion-gearseat", "name": "Traxion ProGear rolling gear seat", "price": "", "note": "Low rolling seat for working on tires, 400 lb capacity.", "url": "https://www.amazon.com/Traxion-Capacity-2-701-Progear-Rolling/dp/B0CY2WVSQ6", "store": "Amazon"},
+  {"id": "torin-trays-stool", "name": "Torin pneumatic rolling stool with tool trays", "price": "", "note": "Adjustable height with 4 removable tool trays.", "url": "https://www.amazon.com/Torin-ATRXF8308B-Pneumatic-Adjustable-Removable/dp/B0BG1PDCV1", "store": "Amazon"},
+  {"id": "idea-borescope", "name": "Borescope inspection camera", "price": "", "note": "Any well-reviewed one.", "url": "https://www.amazon.com/s?k=borescope+inspection+camera", "store": "Amazon"},
+  {"id": "idea-creeper", "name": "Low-profile creeper", "price": "", "note": "Any well-reviewed one.", "url": "https://www.amazon.com/s?k=low+profile+mechanic+creeper", "store": "Amazon"}
+]

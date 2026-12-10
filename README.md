@@ -23,6 +23,7 @@ Do not copy a project's files into this repository. Add a card and a link instea
 | `index.html` | JRII Designs home page: about, the four project cards, the model list, contact |
 | `printbinder/index.html` | The PrintBinder page |
 | `404.html` | Shown for a missing address |
+| `wishlist/index.html`, `wishlist/items.json` | Ben's Christmas Wish List 2026 (not linked from the menu). Gifts are in `items.json`; the "plan / bought" marks are kept by the `jrii-wishlist` Cloudflare Worker (source in `~/jrii-wishlist` on Ben's Mac). Opening the page with `#ben` hides the marks on that device until Dec 26. |
 | `assets/site.css` | The one shared stylesheet (light and dark) |
 | `assets/jrii-designs.png` | JRII Designs logo |
 | `assets/printbinder-icon.png`, `printbinder-icon-512.png` | PrintBinder icon (256 and 512 pixels) |

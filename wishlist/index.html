@@ -74,8 +74,8 @@
 
 <script>
 (function () {
-  // The small service that keeps the marks. Empty until it is live; the list still shows without it.
-  var API = '';
+  // The small Cloudflare Worker that keeps the marks (source: ~/jrii-wishlist on Ben's Mac).
+  var API = 'https://jrii-wishlist.ben-texts.workers.dev';
   var REVEAL = new Date(2026, 11, 26);
   var KEY_ME = 'wishlist-me', KEY_BEN = 'wishlist-ben';
   var $ = function (id) { return document.getElementById(id); };
@@ -139,9 +139,9 @@
   function send(id, status) {
     if (busy) return; busy = true; render();
     fetch(API + '/mark', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ item: id, status: status, me: me }) })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw d; }); })
-      .catch(function (d) { $('status').textContent = (d && d.error) || 'That didn’t save. Try again.'; })
-      .then(loadMarks).then(function () { busy = false; render(); });
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw d; if (d.marks) marks = d.marks; }); })
+      .then(function () { busy = false; render(); },
+            function (d) { return loadMarks().then(function () { busy = false; render(); $('status').textContent = (d && d.error) || 'That didn’t save. Try again.'; }); });
   }
 
   fetch('items.json', { cache: 'no-cache' }).then(function (r) { return r.json(); })
