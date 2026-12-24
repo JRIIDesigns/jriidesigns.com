@@ -12,6 +12,7 @@ This site only introduces and links. Each project lives on its own, wherever sui
 |---|---|---|
 | PrintBinder | GitHub (`JRIIDesigns/printbinder`) | Its own page here, `printbinder/` |
 | Cobblestone on the Lake 3D walkthrough | Its own hosting, https://cobblestone-on-the-lake.pages.dev/ | A card on the home page that links out |
+| Campus Walk 3D walkthrough | Its own hosting, https://campus-walk.pages.dev/ | A card on the home page that links out |
 | Rent Manager connector | Private, in testing | A card on the home page, no link |
 
 Do not copy a project's files into this repository. Add a card and a link instead.
@@ -20,7 +21,7 @@ Do not copy a project's files into this repository. Add a card and a link instea
 
 | File | What it is |
 |---|---|
-| `index.html` | JRII Designs home page: about, the five project cards (the last one is the Christmas wish list), the model list, contact |
+| `index.html` | JRII Designs home page: about, the six project cards (the last one is the Christmas wish list), the model list, contact |
 | `printbinder/index.html` | The PrintBinder page |
 | `404.html` | Shown for a missing address |
 | `wishlist/index.html`, `wishlist/items.json` | Ben's Christmas Wish List 2026, linked from the menu on every page and a card on the home page. Gifts are in `items.json`; the "plan / bought" marks are kept by the `jrii-wishlist` Cloudflare Worker (source in `~/jrii-wishlist` on Ben's Mac). Opening the page with `#ben` hides the marks on that device until Dec 26. |
@@ -28,6 +29,7 @@ Do not copy a project's files into this repository. Add a card and a link instea
 | `assets/jrii-designs.png` | JRII Designs logo |
 | `assets/printbinder-icon.png`, `printbinder-icon-512.png` | PrintBinder icon (256 and 512 pixels) |
 | `assets/cobblestone-walkthrough.jpg` | Picture on the Cobblestone project card (a view from the 3D walkthrough) |
+| `assets/campus-walk-walkthrough.jpg` | Picture on the Campus Walk project card (a view from the 3D walkthrough) |
 | `assets/favicon.png`, `apple-touch-icon.png` | Small icons for browser tabs and phones |
 | `CNAME` | Tells GitHub Pages the domain: `jriidesigns.com` |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
